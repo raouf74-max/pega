@@ -3,7 +3,7 @@
 import os
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel
 
 from pypegasus.base.ttypes import error_types
@@ -42,6 +42,11 @@ async def startup():
 @app.on_event("shutdown")
 async def shutdown():
     await store.close()
+
+
+@app.get("/", include_in_schema=False)
+async def index():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "static", "index.html"))
 
 
 @app.get("/health")

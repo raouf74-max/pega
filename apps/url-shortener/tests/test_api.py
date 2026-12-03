@@ -28,6 +28,13 @@ def test_health(client):
     assert r.json() == {"status": "ok", "backend": "memory"}
 
 
+def test_index_page(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    assert "مُقصِّر" in r.text
+
+
 def test_create_and_redirect(client):
     r = client.post("/api/links", json={"url": "https://pegasus.apache.org/"})
     assert r.status_code == 201
