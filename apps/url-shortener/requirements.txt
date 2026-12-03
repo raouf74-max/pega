@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+pypegasus3
+pydantic
